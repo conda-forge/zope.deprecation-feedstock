@@ -1,40 +1,46 @@
-{% set name = "zope.deprecation" %}
-{% set version = "4.4.0" %}
+schema_version: 1
+
+context:
+  version: "4.4.0"
 
 package:
-  name: "{{ name|lower }}"
-  version: "{{ version }}"
+  name: zope.deprecation
+  version: ${{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/z/zope.deprecation/zope.deprecation-${{ version }}.tar.gz
   sha256: 0d453338f04bacf91bbfba545d8bcdf529aa829e67b705eac8c1a7fdce66e2df
 
 build:
   noarch: python
   number: 0
-  script: "{{ PYTHON }} -m pip install . -vv"
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - pip
-    - python
+    - python ${{ python_min }}.*
     - setuptools
   run:
-    - python
+    - python >=${{ python_min }}
 
-test:
-  imports:
-    - zope
-    - zope.deprecation
+tests:
+  - python:
+      imports:
+        - zope
+        - zope.deprecation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}
+        - '*'
 
 about:
-  home: https://github.com/zopefoundation/zope.deprecation
-  license: ZPL 2.1
-  license_family: OTHER
+  homepage: https://github.com/zopefoundation/zope.deprecation
+  license: ZPL-2.1
   license_file: LICENSE.txt
   summary: Zope Deprecation Infrastructure
-  doc_url: https://zopedeprecation.readthedocs.io/
-  dev_url: https://github.com/zopefoundation/zope.deprecation
+  documentation: https://zopedeprecation.readthedocs.io/
+  repository: https://github.com/zopefoundation/zope.deprecation
 
 extra:
   recipe-maintainers:
