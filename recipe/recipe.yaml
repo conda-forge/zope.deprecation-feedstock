@@ -1,15 +1,15 @@
 schema_version: 1
 
 context:
-  version: "4.4.0"
+  version: "6.1"
 
 package:
   name: zope.deprecation
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/z/zope.deprecation/zope.deprecation-${{ version }}.tar.gz
-  sha256: 0d453338f04bacf91bbfba545d8bcdf529aa829e67b705eac8c1a7fdce66e2df
+  url: https://files.pythonhosted.org/packages/source/z/zope.deprecation/zope_deprecation-${{ version }}.tar.gz
+  sha256: 4bdf09116a7a7d63743f829f6fddd6b407e5de256f650efa94bd1a397b478c86
 
 build:
   noarch: python
@@ -20,7 +20,8 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
+    - setuptools >=78.1.1,<82
+    - wheel
   run:
     - python >=${{ python_min }}
 
@@ -33,6 +34,11 @@ tests:
       python_version:
         - ${{ python_min }}
         - '*'
+  - requirements:
+      run:
+        - pytest
+    script:
+      - python -m pytest -vv -o consider_namespace_packages=true --pyargs zope.deprecation.tests
 
 about:
   homepage: https://github.com/zopefoundation/zope.deprecation
