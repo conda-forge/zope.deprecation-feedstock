@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  version: "6.1"
+
+package:
+  name: zope.deprecation
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/z/zope.deprecation/zope_deprecation-${{ version }}.tar.gz
+  sha256: 4bdf09116a7a7d63743f829f6fddd6b407e5de256f650efa94bd1a397b478c86
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=78.1.1,<82
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - zope
+        - zope.deprecation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+  - requirements:
+      run:
+        - pytest
+        - sphinx
+    files:
+      source:
+        - docs/
+    script:
+      - python -m pytest -vv -o consider_namespace_packages=true --pyargs zope.deprecation.tests
+
+about:
+  homepage: https://github.com/zopefoundation/zope.deprecation
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: Zope Deprecation Infrastructure
+  documentation: https://zopedeprecation.readthedocs.io/
+  repository: https://github.com/zopefoundation/zope.deprecation
+
+extra:
+  recipe-maintainers:
+    - lincrosenbach
+    - kfasolin
+    - jsmolic
