@@ -32,11 +32,15 @@ tests:
         - zope.deprecation
       pip_check: true
       python_version:
-        - ${{ python_min }}
+        - ${{ python_min }}.*
         - '*'
   - requirements:
       run:
         - pytest
+        - sphinx
+    files:
+      source:
+        - docs/
     script:
       - python -m pytest -vv -o consider_namespace_packages=true --pyargs zope.deprecation.tests
 
