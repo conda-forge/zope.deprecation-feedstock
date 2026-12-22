@@ -5,7 +5,7 @@
 
 [workspace]
 name = "zope.deprecation-feedstock"
-version = "2026.12.20"  # conda-smithy version used to generate this file
+version = "2026.12.21"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/zope.deprecation-feedstock"
 authors = ["@conda-forge/zope.deprecation"]
 channels = ["conda-forge"]
